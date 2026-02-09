@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maha Shivaratri Special Gift</title>
+    <style>
+        body, html { margin: 0; padding: 0; background: black; overflow: hidden; height: 100%; width: 100%; font-family: 'Segoe UI', sans-serif; }
+        
+        /* Scene 1: Mahadev Walking Animation */
+        #scene1 {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 100vh; width: 100vw; position: absolute; top: 0; left: 0; z-index: 10;
+        }
+        .mahadev-walking {
+            width: 280px; 
+            animation: walkingTowards 6s ease-out forwards;
+        }
+        @keyframes walkingTowards {
+            0% { transform: scale(0.3) translateY(200px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5) translateY(-50px); opacity: 0; } /* Screen ke pass aake gayab */
+        }
+        .intro-text {
+            color: white; font-size: 1.5rem; text-align: center; position: absolute; bottom: 15%;
+            width: 90%; opacity: 0; animation: fadeInText 4s 2s forwards;
+        }
+        @keyframes fadeInText { to { opacity: 1; } }
+
+        /* Scene 2: Shivling & Ritual */
+        #scene2 {
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            height: 100vh; width: 100vw; text-align: center; background: radial-gradient(circle, #222, #000);
+        }
+        .shivling-box { position: relative; width: 250px; }
+        .shivling-img { width: 100%; filter: drop-shadow(0 0 20px gold); }
+        
+        /* Milk Flow Animation */
+        .milk-flow {
+            position: absolute; top: -120px; left: 50%; width: 10px; height: 150px;
+            background: linear-gradient(to bottom, transparent, #fff, #eee);
+            border-radius: 10px; transform: translateX(-50%);
+            animation: pour 2s infinite linear; display: none;
+        }
+        @keyframes pour { 0% { height: 0; opacity: 0; } 50% { opacity: 1; } 100% { height: 250px; opacity: 0; } }
+
+        /* Flower Rain */
+        .flower { position: absolute; color: white; font-size: 20px; animation: rain 3s linear infinite; }
+        @keyframes rain { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+        .final-wish { color: gold; font-size: 1.4rem; margin: 20px; opacity: 0; transition: 2s; }
+        .wa-button {
+            background: #25D366; color: white; padding: 15px 30px; border-radius: 50px;
+            text-decoration: none; font-weight: bold; font-size: 1.1rem; display: none;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+    </style>
+</head>
+<body onclick="handleTouch()">
+
+    <audio id="myMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="scene1">
+        <img src="https://cdn-icons-png.flaticon.com/512/3062/3062145.png" class="mahadev-walking">
+        <div class="intro-text">Krishna Devi, ye gift aapke liye special hai...</div>
+    </div>
+
+    <div id="scene2">
+        <div id="instruction" style="color: #666;">Screen par touch karein...</div>
+        <div id="ritualArea" style="display:none;">
+            <div class="shivling-box">
+                <div class="milk-flow" id="milk"></div>
+                <img src="https://cdn-icons-png.flaticon.com/512/3062/3062151.png" class="shivling-img">
+            </div>
+            <div id="wish" class="final-wish">Wishing Krishna Devi a life full of peace and blessings.</div>
+            <a id="waLink" href="#" class="wa-button">Reply - Thank you! 🙏</a>
+        </div>
+    </div>
+
+    <script>
+        let currentState = "start";
+        const myNum = "91XXXXXXXXXX"; // <--- APNA NUMBER YAHA DALO
+
+        function handleTouch() {
+            let music = document.getElementById('myMusic');
+            music.play();
+
+            if (currentState === "start") {
+                // Pehla touch: Animation shuru hai, wait for scene 2
+                setTimeout(() => {
+                    document.getElementById('scene1').style.display = 'none';
+                    document.getElementById('scene2').style.display = 'flex';
+                    currentState = "ritual";
+                }, 5500);
+            } 
+            else if (currentState === "ritual") {
+                // Doosra touch: Doodh, phool aur text ayega
+                document.getElementById('instruction').style.display = 'none';
+                document.getElementById('ritualArea').style.display = 'block';
+                document.getElementById('milk').style.display = 'block';
+                
+                // Flower rain shuru
+                setInterval(createFlower, 300);
+                
+                setTimeout(() => {
+                    document.getElementById('wish').style.opacity = '1';
+                    document.getElementById('waLink').style.display = 'inline-block';
+                }, 1000);
+
+                // WhatsApp Link setup
+                let msg = "Thank you Biswajit! Apko bhi Maha Shivaratri ki dher sari shubhkamnaye.";
+                document.getElementById('waLink').href = `https://wa.me/${myNum}?text=${encodeURIComponent(msg)}`;
+            }
+        }
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerHTML = '🌸';
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.top = '-50px';
+            flower.style.duration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(flower);
+            setTimeout(() => { flower.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
